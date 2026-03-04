@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy 21st Yashvi</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#FFD6E7;
+text-align:center;
+overflow:hidden;
+}
+
+/* FIRST SCREEN */
+
+#start{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#FF4D88;
+color:white;
+cursor:pointer;
+}
+
+/* LOADING SCREEN */
+
+#loading{
+display:none;
+font-size:24px;
+color:#b30059;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+/* floating animation */
+
+.floating{
+position:absolute;
+font-size:30px;
+animation:float 5s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-10vh)}
+}
+
+/* FINAL REVEAL */
+
+#final{
+display:none;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+/* photo circle animation */
+
+#photo{
+width:250px;
+height:250px;
+border-radius:50%;
+object-fit:cover;
+animation:spin 8s linear infinite;
+box-shadow:0 0 30px #ff4d88;
+}
+
+@keyframes spin{
+0%{transform:rotate(0deg)}
+100%{transform:rotate(360deg)}
+}
+
+/* message */
+
+#message{
+margin-top:30px;
+font-size:22px;
+color:#b30059;
+width:300px;
+margin-left:auto;
+margin-right:auto;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+
+<div id="start">
+<h1>Happy 21st Birthday Yashvi 💗</h1>
+<button onclick="startSurprise()">Tap for your surprise 🎁</button>
+</div>
+
+<!-- LOADING SCREEN -->
+
+<div id="loading">
+Loading your birthday surprise... 💕
+</div>
+
+<!-- FINAL SCREEN -->
+
+<div id="final">
+<img id="photo" src="yashvi.jpg">
+<div id="message"></div>
+</div>
+
+<script>
+
+function startSurprise(){
+
+document.getElementById("start").style.display="none";
+document.getElementById("loading").style.display="block";
+
+/* create floating hearts roses flowers */
+
+let icons=["💗","🌹","🌸","💖","🌺"];
+
+for(let i=0;i<40;i++){
+
+let el=document.createElement("div");
+el.className="floating";
+el.innerHTML=icons[Math.floor(Math.random()*icons.length)];
+
+el.style.left=Math.random()*100+"vw";
+el.style.animationDuration=(3+Math.random()*4)+"s";
+
+document.body.appendChild(el);
+}
+
+/* after 4 seconds show final screen */
+
+setTimeout(showFinal,4000);
+}
+
+function showFinal(){
+
+document.getElementById("loading").style.display="none";
+document.getElementById("final").style.display="block";
+
+typeMessage();
+}
+
+/* typing animation */
+
+let text="Happy 21st Birthday Yashvi 💕 You make my world brighter every single day. I hope this year gives you endless happiness, laughter and dreams coming true.";
+
+let i=0;
+
+function typeMessage(){
+
+if(i<text.length){
+
+document.getElementById("message").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(typeMessage,40);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
